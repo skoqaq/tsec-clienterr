@@ -1,0 +1,30 @@
+name: HTML Lint
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify HTML templates are non-empty UTF-8
+        run: |
+          python - << 'PY'
+          from pathlib import Path
+
+          files = list(Path(".").rglob("*.html"))
+          assert files, "No HTML files found"
+          for p in files:
+              text = p.read_text(encoding="utf-8")
+              assert text.strip(), f"Empty HTML file: {p}"
+          print(f"Verified {len(files)} HTML files.")
+          PY
