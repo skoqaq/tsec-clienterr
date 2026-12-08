@@ -14,4 +14,8 @@
 
 ## 使用说明
 
-静态页面可直接挂载至 Nginx、OpenResty 或对象存储，配合 `error_page` 指令作为自定义错误响应页。
+静态页面可直接挂载至 Nginx、OpenResty 或对象存储，配合 `error_page` 指令作为自定义错误响应页：
+
+```bash
+python -m http.server 8080
+```
